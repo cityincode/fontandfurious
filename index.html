@@ -377,7 +377,7 @@ arch:{mk(r,e){return Array.from({length:e.m},(_,i)=>r.p(.5)?0:r.r(0,.8))},
 spiral:{mk(r){return[r.r(.35,1),r.r(0,.5)]},
   gen(e,w,h,v){const n=e.m,t=Math.min(w,h)/(4*n-.5),R=e.round*t*2.2,p=[[0,t/2]];let a=t/2,b=t/2,c=w-t/2,d=h-t/2;
     for(let i=0;i<n;i++){p.push([c,b,R],[c,d,R],[a,d,R]);b+=2*t;p.push([a,b,R]);a+=2*t;c-=2*t;d-=2*t}
-    const q=p[p.length-2];p[p.length-1]=[q[0],lerp(q[1],p[p.length-1][1],v[0])];return[{p,t}]}},
+    const q=p[p.length-2];p[p.length-1]=[q[0],lerp(q[1],p[p.length-1][1],v[0])];while(p.length>3){const[u,v]=[p.at(-2),p.at(-1)];if(Math.hypot(u[0]-v[0],u[1]-v[1])>Math.min(R,t*2.2)+t*.6)break;p.pop()}return[{p,t}]}},
 serpent:{mk(r,e){const f=r.p(.4);return Array.from({length:e.m},()=>f?0:r()*.55)},
   gen(e,w,h,v){const t=w/(2*e.m-1),p=[[t/2,h]],R=e.round*t;for(let i=0;i<e.m-1;i++){const x=t/2+2*t*i,y=i%2?h-t/2-v[i]*h*.8:t/2+v[i]*h*.8;p.push([x,y,R],[x+2*t,y,R])}p.push([w-t/2,(e.m-1)%2?h:0]);return[{p,t}]}},
 chev:{mk(r,e){return[r.pick([-1,1,.15,-.15]),r.p(.5)?.5:r.r(.2,.8)]},
