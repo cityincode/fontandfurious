@@ -851,7 +851,7 @@ function tame(s,live){if(aimed(s,live)||threat(s))return'NOPE';const w=s.split('
 const hateful=s=>tame(s)!==s;
 const MAXCH=140;
 const tokens=s=>clean(s.replace(/[‘’`´]/g,"'").replace(/[–—]/g,'-').replace(/…/g,'...')).replace(/[\s,]+/g,' ').replace(/^ /,'').slice(0,MAXCH);
-const IDEAS=shuffled('HAPPY BIRTHDAY MUM|PIZZA TONIGHT|GOOD MORNING|CALL YOUR MUM|SORRY IM LATE|FREE HUGS|YOU GOT THIS|MONDAY AGAIN|I LOVE YOU|NAP TIME|WE WON|MORE SNACKS PLEASE|DANCE LIKE NOBODY IS WATCHING|OH NO|LETS GO|MISS YOU|GOOD DOG|ONE MORE COFFEE|BE KIND|WHO ATE MY LUNCH'.split('|'),Math.random()*1e9|0);let ideaAt=0;
+const IDEAS=shuffled('HAPPY BIRTHDAY MOM|PIZZA TONIGHT|GOOD MORNING|CALL YOUR MOM|SORRY IM LATE|FREE HUGS|YOU GOT THIS|MONDAY AGAIN|I LOVE YOU|NAP TIME|WE WON|MORE SNACKS PLEASE|DANCE LIKE NOBODY IS WATCHING|OH NO|LETS GO|MISS YOU|GOOD DOG|ONE MORE COFFEE|BE KIND|WHO ATE MY LUNCH'.split('|'),Math.random()*1e9|0);let ideaAt=0;
 // type one for people who would rather watch first
 function surprise(){if(rec)return;if(scrollY>4)scrollTo({top:0,behavior:'instant'});$('words').value='';typeStart(false);T.demo=IDEAS[ideaAt++%IDEAS.length];T.shown=true;T.next=.15;if(T.prev&&T.prev.mine&&!surprise.told){surprise.told=true;say('Want your last one back? Press Design, then Go back')}if(calm){T.n=T.demo.length;typeFeed(T.demo);T.demo=0}}
 // pick a phrase back up where it was left
